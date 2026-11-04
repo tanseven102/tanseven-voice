@@ -1264,9 +1264,9 @@ function t(s){ if(TS_LANG==='vi') return s; var d=TS_TR[TS_LANG]; return (d && d
         + '<span style="color:var(--muted);font-size:12.5px;margin-left:8px">'+c.dur.toFixed(1)+'s</span>'
         + '<button class="mini-x" style="margin-left:auto" onclick="removeClip('+i+')">✕</button></div>';
     }).join('');
-    var t=clipsTotal();
-    el('clipTotal').textContent=t('Tổng ')+t.toFixed(1)+'s / '+CLONE_MAX_TOTAL+'s · '+cloneClips.length+'/'+CLONE_MAX_CLIPS+t(' đoạn')
-      + (t<10 ? t(' — nên gom thêm cho đủ 10s trở lên') : '');
+    var tong=clipsTotal();
+    el('clipTotal').textContent=t('Tổng ')+tong.toFixed(1)+'s / '+CLONE_MAX_TOTAL+'s · '+cloneClips.length+'/'+CLONE_MAX_CLIPS+t(' đoạn')
+      + (tong<10 ? t(' — nên gom thêm cho đủ 10s trở lên') : '');
     var wav=buildRefWav();
     cloneRefB64=arrayBufferToBase64(wav);
     el('cloneRefAudio').src=URL.createObjectURL(new Blob([wav],{type:'audio/wav'}));
@@ -1780,9 +1780,9 @@ function t(s){ if(TS_LANG==='vi') return s; var d=TS_TR[TS_LANG]; return (d && d
     b.disabled = false; b.textContent = t('+ Tạo khoá mới');
   }
   function akCopy(){
-    var t = el('akVal'); if(!t) return;
-    try{ navigator.clipboard.writeText(t.textContent); el('akMsg').className='msg ok'; el('akMsg').textContent=t('📋 Đã sao chép khoá.'); }
-    catch(e){ alert(t.textContent); }
+    var kv = el('akVal'); if(!kv) return;
+    try{ navigator.clipboard.writeText(kv.textContent); el('akMsg').className='msg ok'; el('akMsg').textContent=t('📋 Đã sao chép khoá.'); }
+    catch(e){ alert(kv.textContent); }
   }
   async function akDel(id){
     if(!confirm(t('Xoá khoá này? Mọi tool đang dùng khoá sẽ ngừng chạy.'))) return;
