@@ -1476,7 +1476,7 @@ function t(s){ if(TS_LANG==='vi') return s; var d=TS_TR[TS_LANG]; return (d && d
     var text=el('ttsText').value.trim();
     var msg=el('ttsMsg'), res=el('ttsResult'), btn=el('ttsBtn');
     if(!text){ msg.className='msg err'; msg.textContent=t('Nhập nội dung cần đọc.'); return; }
-    if(selectedVoice.type!=='clone'){ msg.className='msg err'; msg.textContent=t('Hãy chọn 1 giọng clone (bấm “Chọn giọng nói” → mục 🧬 Giọng của tôi).'); return; }
+    if(!isCloneEngine(selectedVoice.type)||!selectedVoice.id){ msg.className='msg err'; msg.textContent=t('Hãy chọn 1 giọng clone (bấm “Chọn giọng nói” → mục 🧬 Giọng của tôi).'); return; }
     if(text.length > LONG_THRESHOLD){
       return runLongGen({ fn:'clone-voice', text:text, lang:el('cloneLang').value, voiceLabel:'🧬 '+selectedVoice.name, msg:msg, res:res, btn:btn, btnIdle:t('🎙️ Tạo audio'),
         build:function(pt){ return { text:pt, voice_id:selectedVoice.id, language:el('cloneLang').value, style:el('cloneStyle').value, speed:parseFloat(el('ttsSpeed').value)||1.0, format:'mp3', expressiveness:parseFloat(el('cloneExpr').value), denoise:(el('cloneDenoise')?el('cloneDenoise').checked:true) }; } });
