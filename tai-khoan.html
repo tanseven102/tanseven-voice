@@ -1227,8 +1227,14 @@ function t(s){ if(TS_LANG==='vi') return s; var d=TS_TR[TS_LANG]; return (d && d
   async function loadPublicVoices(){
     if(!sb) return;
     try{
-      var r=await sb.rpc('list_public_voices');
-      PUBLIC_VOICES=((r&&r.data)||[]).map(function(v){
+      // máy chủ trả tối đa 1.000 dòng mỗi lần → lấy từng trang cho đủ cả kho (01/12/2026: 1.490 giọng)
+      var rows=[], seen={};
+      for(var pg=0; pg<10; pg++){
+        var r=await sb.rpc('list_public_voices').order('name').order('id').range(pg*1000, pg*1000+999);
+        var d=(r&&r.data)||[]; d.forEach(function(v){ if(!seen[v.id]){ seen[v.id]=1; rows.push(v); } });
+        if(d.length<1000) break;
+      }
+      PUBLIC_VOICES=rows.map(function(v){
         var mt=v.meta;
         if(typeof mt==='string'){ try{ mt=JSON.parse(mt); }catch(e){ mt={}; } }
         return { id:v.id, name:v.name, meta:mt||{} };

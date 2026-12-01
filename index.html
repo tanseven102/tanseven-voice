@@ -119,6 +119,21 @@
   .vgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
   @media(max-width:820px){.vgrid{grid-template-columns:1fr 1fr}}
   @media(max-width:540px){.vgrid{grid-template-columns:1fr}}
+  /* muc Giong Vip+ — the giong cung kieu bang chon giong trong trang tai khoan */
+  .elgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  @media(max-width:820px){.elgrid{grid-template-columns:1fr 1fr}}
+  @media(max-width:540px){.elgrid{grid-template-columns:1fr}}
+  .el-card{display:flex;flex-direction:column;gap:10px;background:#f5f3f1;border:1px solid #e7e3df;border-radius:20px;padding:16px;color:#111;text-align:left}
+  .el-top{display:flex;align-items:center;gap:12px}
+  .el-orb{flex:none;position:relative;width:52px;height:52px;border-radius:50%}
+  .el-orb button{position:absolute;inset:0;margin:auto;width:26px;height:26px;border:0;border-radius:50%;background:#fff;color:#111;font-size:10px;cursor:pointer;display:grid;place-items:center;padding:0}
+  .el-nm{flex:1;min-width:0;font-weight:700;font-size:15.5px;line-height:1.25}
+  .el-tags{display:flex;gap:6px;flex-wrap:wrap}
+  .el-tags span{font-size:12px;color:#6b6560;background:#fff;border:1px solid #e7e3df;border-radius:999px;padding:2px 10px}
+  .el-ds{margin:0;font-size:13px;line-height:1.5;color:#5b5651}
+  .el-use{align-self:flex-start;background:#111;color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;text-decoration:none}
+  .vipp-facts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:-18px 0 30px}
+  .vipp-facts span{font-size:14px;font-weight:600;color:var(--ink2);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
   .vcard{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px; display:flex; align-items:center; gap:14px; transition:.18s}
   .vcard:hover{border-color:var(--line2); box-shadow:0 12px 30px -22px rgba(0,0,0,.3)}
   .vcard .pp{width:40px;height:40px;border-radius:50%;background:var(--bg2);border:1px solid var(--line2);display:grid;place-items:center;font-size:15px;cursor:pointer;flex:0 0 auto}
@@ -184,7 +199,7 @@
 <header><div class="wrap">
   <span class="pill"><span class="d"></span><span data-i18n="hero.pill">Dành riêng cho dân làm YouTube 🎬</span></span>
   <h1 data-i18n="hero.h1">Giọng đọc AI dành riêng cho dân YouTube</h1>
-  <p class="sub" data-i18n="hero.sub">Biến kịch bản thành giọng lồng tiếng studio — giọng Việt cảm xúc như người thật, cùng nhiều thứ tiếng — chỉ trong vài giây. Không cần thu âm, không cần MC. Clone giọng, xuất phụ đề, dùng ngay trên trình duyệt.</p>
+  <p class="sub" data-i18n="hero.sub">Biến kịch bản thành giọng lồng tiếng studio chỉ trong vài giây — gần 1.500 giọng Vip+ để chọn, giọng Việt cảm xúc như người thật, đọc được 18 ngôn ngữ. Không cần thu âm, không cần MC. Clone giọng, xuất phụ đề, dùng ngay trên trình duyệt.</p>
   <div class="hero-cta">
     <a href="tai-khoan.html" class="btn btn-dark" data-i18n="hero.cta1">Tạo giọng miễn phí</a>
     <a href="#giongnoi" class="btn btn-out" data-i18n="hero.cta2">Nghe thử giọng</a>
@@ -224,6 +239,15 @@
       <span class="lp">🇻🇳 Tiếng Việt</span><span class="lp">🇺🇸 English</span><span class="lp">🇫🇷 Français</span><span class="lp">🇪🇸 Español</span><span class="lp">🇵🇹 Português</span><span class="lp">🇮🇹 Italiano</span><span class="lp">🇮🇳 Hindi</span><span class="lp">🇯🇵 日本語</span><span class="lp hide">🇰🇷 한국어</span><span class="lp hide">🇨🇳 中文</span><span class="lp hide">🇩🇪 Deutsch</span><span class="lp hide">🇷🇺 Русский</span><span class="lp hide">🇸🇦 العربية</span><span class="lp hide">🇵🇱 Polski</span><span class="lp hide">🇹🇷 Türkçe</span><span class="lp hide">🇳🇱 Nederlands</span><button class="lp-more" id="langMore" data-i18n="voices.more">+ Xem thêm 8 ngôn ngữ</button>
     </div>
     <div class="vgrid" id="vgrid"></div>
+  </div>
+</section>
+
+<section id="vipplus">
+  <div class="wrap">
+    <div class="sec-head reveal"><p class="eyebrow" data-i18n="vipp.eyebrow">Mới · Giọng Vip+</p><h2 data-i18n="vipp.h2">Gần 1.500 giọng Vip+</h2><p data-i18n="vipp.sub">Kho giọng mới của T-GIỌNG ĐỌC: nam, nữ, đủ độ tuổi, đủ chất giọng. Bấm nghe thử, ưng giọng nào dùng ngay giọng đó.</p></div>
+    <div class="vipp-facts reveal"><span data-i18n="vipp.f1">🎙️ 1.490 giọng</span><span data-i18n="vipp.f2">🌍 Đọc 18 ngôn ngữ</span><span data-i18n="vipp.f3">🔎 Lọc theo ngôn ngữ · quốc gia · nam nữ · độ tuổi</span><span data-i18n="vipp.f4">❤️ Lưu giọng yêu thích</span></div>
+    <div class="elgrid" id="elgrid"></div>
+    <div style="text-align:center;margin-top:30px"><a href="tai-khoan.html" class="btn btn-dark" data-i18n="vipp.cta">Mở kho Giọng Vip+</a></div>
   </div>
 </section>
 
@@ -318,7 +342,7 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
   function tick(){ if(pv.paused)return; pos=pv.duration?pv.currentTime/pv.duration:0;
     var t=document.getElementById('time'); if(t)t.textContent=fmtT(pv.currentTime)+' / '+fmtT(pv.duration||0);
     drawProg(); raf=requestAnimationFrame(tick);}
-  function stopAll(){ if(playBtn)playBtn.textContent='▶'; document.querySelectorAll('#vgrid .pp').forEach(function(b){b.textContent='▶';}); }
+  function stopAll(){ if(playBtn)playBtn.textContent='▶'; document.querySelectorAll('#vgrid .pp, #elgrid .pp').forEach(function(b){b.textContent='▶';}); }
   function playHero(){
     if(!pv.paused && pvOwner==='hero'){ pv.pause(); playBtn.textContent='▶'; return; }
     stopAll(); pv.src=curPrev; pos=0; pv.play(); pvOwner='hero'; playBtn.textContent='❚❚'; tick();
@@ -358,6 +382,27 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
   }
   renderVGrid();
 
+  // muc Giong Vip+ — vai giong mau (giong cua Tan Seven, file nghe thu nam san tren web)
+  const EL=[
+    ['Minh Đức',['Miền Bắc','Nam','📰 Tin tức'],'Giọng nam miền Bắc, rõ ràng, dứt khoát. Hợp bản tin, thời sự, phóng sự.','previews/vi__Minh___c.wav'],
+    ['Ngọc Linh',['Miền Bắc','Nữ','📖 Kể chuyện'],'Giọng nữ miền Bắc, truyền cảm, cuốn hút. Hợp kể chuyện, podcast, review.','previews/vi__Ng_c_Linh.wav'],
+    ['Thái Sơn',['Miền Nam','Nam','📖 Kể chuyện'],'Giọng nam miền Nam, truyền cảm, cuốn hút. Hợp truyện dài, sách nói.','previews/vi__Th_i_S_n.wav'],
+    ['Mai Anh',['Miền Bắc','Nữ','📰 Tin tức'],'Giọng nữ miền Bắc, rõ ràng, chuyên nghiệp. Hợp bản tin, video cập nhật.','previews/vi__Mai_Anh.wav'],
+    ['Adam',['🇺🇸 English','Nam','🎧 Tự nhiên'],'Giọng nam Anh–Mỹ, tự nhiên, gần gũi. Hợp vlog, review, hướng dẫn.','previews/en__Adam.wav'],
+    ['Bella',['🇺🇸 English','Nữ','📣 Quảng cáo'],'Giọng nữ Anh–Mỹ, sôi nổi, cuốn hút. Hợp quảng cáo, giới thiệu sản phẩm.','previews/en__Bella.wav']
+  ];
+  function renderElGrid(){
+    var g=document.getElementById('elgrid'); if(!g) return;
+    g.innerHTML=EL.map(function(v){
+      var h=0; for(var i=0;i<v[0].length;i++) h=(h*31+v[0].charCodeAt(i))%360;
+      var orb='background:radial-gradient(circle at 28% 28%,hsl('+h+',90%,78%),transparent 58%),radial-gradient(circle at 72% 70%,hsl('+((h+70)%360)+',85%,60%),transparent 62%),hsl('+((h+150)%360)+',65%,58%)';
+      return '<div class="el-card reveal in"><div class="el-top"><span class="el-orb" style="'+orb+'"><button type="button" class="pp" aria-label="Nghe thử" onclick="playCard(\''+v[3]+'\',this)">▶</button></span><div class="el-nm">'+v[0]+'</div></div>'+
+        '<div class="el-tags">'+v[1].map(function(x){return '<span>'+tv(x)+'</span>';}).join('')+'</div>'+
+        '<p class="el-ds">'+tv(v[2])+'</p><a class="el-use" href="tai-khoan.html">'+tv('Dùng')+'</a></div>';
+    }).join('');
+  }
+  renderElGrid();
+
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
@@ -384,7 +429,7 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'nav.start':'Bắt đầu miễn phí',
       'hero.pill':'Dành riêng cho dân làm YouTube 🎬',
       'hero.h1':'Giọng đọc AI dành riêng cho dân YouTube',
-      'hero.sub':'Biến kịch bản thành giọng lồng tiếng studio — giọng Việt cảm xúc như người thật, cùng nhiều thứ tiếng — chỉ trong vài giây. Không cần thu âm, không cần MC. Clone giọng, xuất phụ đề, dùng ngay trên trình duyệt.',
+      'hero.sub':'Biến kịch bản thành giọng lồng tiếng studio chỉ trong vài giây — gần 1.500 giọng Vip+ để chọn, giọng Việt cảm xúc như người thật, đọc được 18 ngôn ngữ. Không cần thu âm, không cần MC. Clone giọng, xuất phụ đề, dùng ngay trên trình duyệt.',
       'hero.cta1':'Tạo giọng miễn phí',
       'hero.cta2':'Nghe thử giọng',
       'demo.note1':'⚡ Tạo trong ~1 giây trên GPU',
@@ -432,6 +477,11 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'plan.pro.li3':'Ưu tiên tốc độ',
       'plan.pro.li4':'Mua thêm ký tự bất kỳ lúc nào',
       'pricing.note':'Tất cả gói chạy ngay trên trình duyệt — không cần cài đặt, không cần card. Cần nhiều hơn? <a href="#" style="color:var(--ink);font-weight:600;text-decoration:underline">Liên hệ Tan Seven</a> để có gói riêng.',
+      'vipp.eyebrow':'Mới · Giọng Vip+',
+      'vipp.h2':'Gần 1.500 giọng Vip+',
+      'vipp.sub':'Kho giọng mới của T-GIỌNG ĐỌC: nam, nữ, đủ độ tuổi, đủ chất giọng. Bấm nghe thử, ưng giọng nào dùng ngay giọng đó.',
+      'vipp.f1':'🎙️ 1.490 giọng', 'vipp.f2':'🌍 Đọc 18 ngôn ngữ', 'vipp.f3':'🔎 Lọc theo ngôn ngữ · quốc gia · nam nữ · độ tuổi', 'vipp.f4':'❤️ Lưu giọng yêu thích',
+      'vipp.cta':'Mở kho Giọng Vip+',
       'final.h2':'Sẵn sàng lên sóng chưa?',
       'final.p':'Đăng ký miễn phí — có ngay giọng lồng tiếng AI đẳng cấp cho kênh YouTube của bạn.',
       'final.btn':'Tạo giọng miễn phí',
@@ -458,7 +508,7 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'nav.start':'Start free',
       'hero.pill':'Built for YouTube creators 🎬',
       'hero.h1':'AI voiceovers built for YouTube creators',
-      'hero.sub':'Turn your script into studio-quality voiceovers — natural, human-like Vietnamese plus many more languages — in just seconds. No recording, no voice actors. Clone voices, export subtitles, all right in your browser.',
+      'hero.sub':'Turn your script into studio-quality voiceovers in seconds — nearly 1,500 Vip+ voices to choose from, natural human-like Vietnamese, reading in 18 languages. No recording, no voice actors. Clone voices, export subtitles, all right in your browser.',
       'hero.cta1':'Create voice for free',
       'hero.cta2':'Listen to voices',
       'demo.note1':'⚡ Generated in ~1s on GPU',
@@ -506,6 +556,11 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'plan.pro.li3':'Priority speed',
       'plan.pro.li4':'Buy extra characters anytime',
       'pricing.note':'Every plan runs right in your browser — no install, no graphics card needed. Need more? <a href="#" style="color:var(--ink);font-weight:600;text-decoration:underline">Contact Tan Seven</a> for a custom plan.',
+      'vipp.eyebrow':'New · Vip+ voices',
+      'vipp.h2':'Nearly 1,500 Vip+ voices',
+      'vipp.sub':'The new T-GIỌNG ĐỌC voice library: male, female, every age and tone. Tap to preview, then use the one you like right away.',
+      'vipp.f1':'🎙️ 1,490 voices', 'vipp.f2':'🌍 Reads 18 languages', 'vipp.f3':'🔎 Filter by language · country · gender · age', 'vipp.f4':'❤️ Save your favourites',
+      'vipp.cta':'Open the Vip+ library',
       'final.h2':'Ready to go live?',
       'final.p':'Sign up free — get world-class AI voiceovers for your YouTube channel right away.',
       'final.btn':'Create voice for free',
@@ -532,7 +587,7 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'nav.start':'मुफ़्त शुरू करें',
       'hero.pill':'यूट्यूब क्रिएटर्स के लिए ख़ास 🎬',
       'hero.h1':'यूट्यूब क्रिएटर्स के लिए बनी AI आवाज़',
-      'hero.sub':'अपनी स्क्रिप्ट को सेकंडों में स्टूडियो-क्वालिटी वॉइसओवर में बदलें — असली इंसान जैसी वियतनामी आवाज़ और कई भाषाओं में। न रिकॉर्डिंग, न कोई एंकर। आवाज़ क्लोन करें, सबटाइटल एक्सपोर्ट करें, सब कुछ सीधे ब्राउज़र में।',
+      'hero.sub':'अपनी स्क्रिप्ट को सेकंडों में स्टूडियो-क्वालिटी वॉइसओवर में बदलें — लगभग 1,500 Vip+ आवाज़ें, असली इंसान जैसी वियतनामी आवाज़, 18 भाषाओं में पढ़ें। न रिकॉर्डिंग, न कोई एंकर। आवाज़ क्लोन करें, सबटाइटल एक्सपोर्ट करें, सब कुछ सीधे ब्राउज़र में।',
       'hero.cta1':'मुफ़्त में आवाज़ बनाएं',
       'hero.cta2':'आवाज़ें सुनें',
       'demo.note1':'⚡ GPU पर ~1 सेकंड में तैयार',
@@ -580,6 +635,11 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'plan.pro.li3':'प्रायोरिटी स्पीड',
       'plan.pro.li4':'कभी भी अतिरिक्त कैरेक्टर खरीदें',
       'pricing.note':'सभी प्लान सीधे ब्राउज़र में चलते हैं — न इंस्टॉल, न ग्राफ़िक्स कार्ड ज़रूरी। और चाहिए? कस्टम प्लान के लिए <a href="#" style="color:var(--ink);font-weight:600;text-decoration:underline">Tan Seven से संपर्क करें</a>।',
+      'vipp.eyebrow':'नया · Vip+ आवाज़ें',
+      'vipp.h2':'लगभग 1,500 Vip+ आवाज़ें',
+      'vipp.sub':'T-GIỌNG ĐỌC की नई आवाज़ लाइब्रेरी: पुरुष, महिला, हर उम्र और हर अंदाज़। सुनकर देखें, जो पसंद आए तुरंत इस्तेमाल करें।',
+      'vipp.f1':'🎙️ 1,490 आवाज़ें', 'vipp.f2':'🌍 18 भाषाओं में पढ़ें', 'vipp.f3':'🔎 भाषा · देश · लिंग · उम्र से छाँटें', 'vipp.f4':'❤️ पसंदीदा आवाज़ें सहेजें',
+      'vipp.cta':'Vip+ लाइब्रेरी खोलें',
       'final.h2':'लाइव जाने के लिए तैयार?',
       'final.p':'मुफ़्त साइन अप करें — अपने यूट्यूब चैनल के लिए तुरंत बेहतरीन AI वॉइसओवर पाएं।',
       'final.btn':'मुफ़्त में आवाज़ बनाएं',
@@ -606,7 +666,7 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'nav.start':'무료로 시작',
       'hero.pill':'유튜브 크리에이터 전용 🎬',
       'hero.h1':'유튜브 크리에이터를 위한 AI 보이스',
-      'hero.sub':'대본을 몇 초 만에 스튜디오급 더빙으로 — 사람처럼 자연스러운 베트남어와 여러 언어로 만들어 보세요. 녹음도, 성우도 필요 없습니다. 음성 복제와 자막 내보내기까지 브라우저에서 바로.',
+      'hero.sub':'대본을 몇 초 만에 스튜디오급 더빙으로 — 약 1,500개의 Vip+ 음성, 사람처럼 자연스러운 베트남어, 18개 언어 낭독. 녹음도, 성우도 필요 없습니다. 음성 복제와 자막 내보내기까지 브라우저에서 바로.',
       'hero.cta1':'무료로 음성 만들기',
       'hero.cta2':'음성 미리 듣기',
       'demo.note1':'⚡ GPU에서 약 1초 만에 생성',
@@ -654,6 +714,11 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'plan.pro.li3':'우선 처리 속도',
       'plan.pro.li4':'언제든 글자 수 추가 구매',
       'pricing.note':'모든 요금제는 브라우저에서 바로 실행됩니다 — 설치도, 그래픽 카드도 필요 없습니다. 더 필요하신가요? 맞춤 요금제는 <a href="#" style="color:var(--ink);font-weight:600;text-decoration:underline">Tan Seven에 문의</a>하세요.',
+      'vipp.eyebrow':'신규 · Vip+ 음성',
+      'vipp.h2':'약 1,500개의 Vip+ 음성',
+      'vipp.sub':'T-GIỌNG ĐỌC의 새로운 음성 라이브러리: 남성, 여성, 다양한 연령과 톤. 미리 듣고 마음에 드는 음성을 바로 사용하세요.',
+      'vipp.f1':'🎙️ 1,490개 음성', 'vipp.f2':'🌍 18개 언어 낭독', 'vipp.f3':'🔎 언어 · 국가 · 성별 · 연령 필터', 'vipp.f4':'❤️ 즐겨찾는 음성 저장',
+      'vipp.cta':'Vip+ 라이브러리 열기',
       'final.h2':'이제 방송할 준비 되셨나요?',
       'final.p':'무료로 가입하고, 유튜브 채널을 위한 최고급 AI 더빙을 바로 만나보세요.',
       'final.btn':'무료로 음성 만들기',
@@ -678,6 +743,7 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
     });
     TS_LANG = code;
     if(typeof renderVGrid === 'function') renderVGrid();
+    if(typeof renderElGrid === 'function') renderElGrid();
     var cur = document.getElementById('langswCur');
     if(cur) cur.textContent = LANG_NAMES[code] || code;
     document.querySelectorAll('.langsw-item').forEach(function(it){
