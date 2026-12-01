@@ -665,6 +665,7 @@
       <button type="button" class="vp-chip" data-vp="all" onclick="setVip('all')">Tất cả</button>
       <button type="button" class="vp-chip" data-vp="elevenlabs" onclick="setVip('elevenlabs')">ElevenLabs</button>
       <button type="button" class="vp-chip" data-vp="vbee" onclick="setVip('vbee')">Vbee</button>
+      <button type="button" class="vp-chip" data-vp="tanseven" onclick="setVip('tanseven')">Tân Seven</button>
     </div>
     <div class="vf-row" id="vipFilt" style="display:none">
       <button type="button" class="vp-chip" data-g="" onclick="setG('')">Tất cả</button>
@@ -1010,6 +1011,7 @@ function t(s){ if(TS_LANG==='vi') return s; var d=TS_TR[TS_LANG]; return (d && d
   function ageGrp(a){ a=String(a||'').replace('-','_'); return a==='young'?'young':(a==='child'?'child':((a==='old'||a==='elder')?'old':((a==='middle_aged'||a==='adult')?'mid':''))); }
   var AGE_VN={child:'Trẻ em',young:'Trẻ',mid:'Trung niên',old:'Lớn tuổi'};
   var LANG_VN={vi:'Tiếng Việt',en:'Tiếng Anh',es:'Tây Ban Nha',pt:'Bồ Đào Nha',fr:'Pháp',de:'Đức',it:'Ý',ja:'Nhật',ko:'Hàn',zh:'Trung',hi:'Hindi',ar:'Ả Rập',tr:'Thổ Nhĩ Kỳ',ru:'Nga',id:'Indonesia',pl:'Ba Lan',nl:'Hà Lan',sv:'Thụy Điển',th:'Thái',fil:'Philippines',ms:'Mã Lai',uk:'Ukraina',cs:'Séc',ro:'Romania',el:'Hy Lạp',fi:'Phần Lan',da:'Đan Mạch',no:'Na Uy',hu:'Hungary',bg:'Bulgaria',hr:'Croatia',sk:'Slovakia',ta:'Tamil',af:'Afrikaans',bn:'Bengal',ca:'Catalan',gu:'Gujarat',is:'Iceland',kn:'Kannada',lv:'Latvia',ml:'Malayalam',pa:'Punjab',sr:'Serbia',te:'Telugu',multi:'Đa ngôn ngữ'};
+  var LNORM={e:'es',p:'pt',h:'hi',f:'fr',i:'it'}; function vLang(v){ return LNORM[v.lang]||v.lang; }
   function langName(c){ return LANG_VN[c]||String(c).toUpperCase(); }
   function ctryOf(v){ var l=(v.info||'').split(' · ')[1]||''; return l.trim(); }
   function ctryLabel(c){
@@ -1020,8 +1022,8 @@ function t(s){ if(TS_LANG==='vi') return s; var d=TS_TR[TS_LANG]; return (d && d
   }
   function setG(g){ vmG=g; vmLimit=60; renderVoiceModal(); }
   function fillVipFilters(){
-    var base=allVoiceItems().filter(function(v){ return v.type==='vipclone'&&v.vip&&(vmVip==='all'||v.prov===vmVip); });
-    var L={},C={}; base.forEach(function(v){ L[v.lang]=(L[v.lang]||0)+1; var c=ctryOf(v); if(c) C[c]=(C[c]||0)+1; });
+    var base=allVoiceItems().filter(function(v){ var pr=vipProv(v); return pr&&(vmVip==='all'||pr===vmVip); });
+    var L={},C={}; base.forEach(function(v){ var lg=vLang(v); L[lg]=(L[lg]||0)+1; var c=ctryOf(v); if(c) C[c]=(C[c]||0)+1; });
     var sl=el('vfLang'), sc=el('vfCtry'); if(!sl||!sc) return;
     sl.innerHTML='<option value="">🌍 Mọi ngôn ngữ</option>'+Object.keys(L).sort(function(a,b){return L[b]-L[a];}).map(function(k){return '<option value="'+k+'">'+esc(langName(k))+' ('+L[k]+')</option>';}).join('');
     sc.innerHTML='<option value="">📍 Mọi quốc gia / giọng vùng</option>'+Object.keys(C).sort(function(a,b){return C[b]-C[a];}).map(function(k){return '<option value="'+esc(k)+'">'+esc(ctryLabel(k))+' ('+C[k]+')</option>';}).join('');
@@ -1091,6 +1093,7 @@ function t(s){ if(TS_LANG==='vi') return s; var d=TS_TR[TS_LANG]; return (d && d
   function openVoiceModal(){ el('voiceOverlay').style.display='flex'; if(el('favToggle')) el('favToggle').classList.toggle('on',vmFav); renderVoiceModal(); }
   function closeVoiceModal(){ el('voiceOverlay').style.display='none'; }
   function isSel(v){ return selectedVoice.type===v.type && (v.type==='vip'?selectedVoice.name===v.name:selectedVoice.id===v.id); }
+  function vipProv(v){ if(v.type==='vip') return 'tanseven'; if(v.type==='vipclone') return (v.vip&&v.prov)?v.prov:'tanseven'; return ''; }
   function isCloneEngine(t){ return t==='clone'||t==='vipclone'; }
   function voiceModalCard(v){
     var on=isSel(v), fav=favVoices.has(v.key);
@@ -1148,9 +1151,9 @@ function t(s){ if(TS_LANG==='vi') return s; var d=TS_TR[TS_LANG]; return (d && d
     var lang=(vmVip||!el('voiceLang'))?'all':el('voiceLang').value;
     var items=allVoiceItems().filter(function(v){
       if(vmFav && !favVoices.has(v.key)) return false;
-      if(vmVip){ if(v.type!=='vipclone'||!v.vip) return false; if(vmVip!=='all'&&v.prov!==vmVip) return false;
-        var gg=(v.info||'').indexOf('Nữ')===0?'f':((v.info||'').indexOf('Nam')===0?'m':'');
-        if(vmG&&gg!==vmG) return false; if(vmLang&&v.lang!==vmLang) return false; if(vmCtry&&ctryOf(v)!==vmCtry) return false; if(vmAge&&ageGrp(v.age)!==vmAge) return false; }
+      if(vmVip){ var pr=vipProv(v); if(!pr) return false; if(vmVip!=='all'&&pr!==vmVip) return false;
+        var gg=(v.info||'').indexOf('Nữ')>-1?'f':((v.info||'').indexOf('Nam')>-1?'m':'');
+        if(vmG&&gg!==vmG) return false; if(vmLang&&vLang(v)!==vmLang) return false; if(vmCtry&&ctryOf(v)!==vmCtry) return false; if(vmAge&&ageGrp(v.age)!==vmAge) return false; }
       if(lang==='clone'){ if(v.type!=='clone') return false; }
       else if(lang!=='all'){ if(!((v.type==='vip'||v.type==='vipclone')&&v.lang===lang)) return false; }
       if(q && (v.name+' '+(v.srcid||'')).toLowerCase().indexOf(q.replace(/^elevenlabs_/,''))<0) return false;
@@ -1161,9 +1164,9 @@ function t(s){ if(TS_LANG==='vi') return s; var d=TS_TR[TS_LANG]; return (d && d
     if(!items.length){ g.innerHTML='<div class="mv-empty" style="grid-column:1/-1">'+(vmFav?t('Chưa có giọng yêu thích ở mục này. Bấm 🤍 trên giọng để thêm.'):(lang==='clone'?t('Chưa có giọng clone. Vào tab “Nhân bản giọng nói” để tạo giọng của bạn.'):t('Không có giọng cho mục này.')))+'</div>'; return; }
     g.className='vp-grid'+(vmVip?' th-el':'');
     if(vmVip==='all'){
-      var html='', GN={vbee:'Vbee',elevenlabs:'ElevenLabs'};
-      ['vbee','elevenlabs'].forEach(function(k){
-        var arr=items.filter(function(v){return v.prov===k;}); if(!arr.length) return;
+      var html='', GN={tanseven:'Tân Seven',vbee:'Vbee',elevenlabs:'ElevenLabs'};
+      ['tanseven','vbee','elevenlabs'].forEach(function(k){
+        var arr=items.filter(function(v){return vipProv(v)===k;}); if(!arr.length) return;
         var open=!vmFold[k];
         html+='<button type="button" class="vgrp-h" onclick="foldGrp(\''+k+'\')" style="grid-column:1/-1"><span>'+(open?'▾':'▸')+'</span> '+GN[k]+' <small>('+arr.length+' giọng)</small></button>';
         if(open){ html+=arr.slice(0,vmLimit).map(voiceModalCard).join(''); if(arr.length>vmLimit) html+='<div style="grid-column:1/-1;text-align:center"><button type="button" class="vp-chip" onclick="moreVoices()">Xem thêm '+GN[k]+' ('+(arr.length-vmLimit)+' giọng)</button></div>'; }
