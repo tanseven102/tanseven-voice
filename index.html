@@ -123,7 +123,7 @@
   .elgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
   @media(max-width:820px){.elgrid{grid-template-columns:1fr 1fr}}
   @media(max-width:540px){.elgrid{grid-template-columns:1fr}}
-  .el-card{display:flex;flex-direction:column;gap:10px;background:#f5f3f1;border:1px solid #e7e3df;border-radius:20px;padding:16px;color:#111;text-align:left}
+  .el-card{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #e7e3df;border-radius:20px;padding:16px;color:#111;text-align:left}
   .el-top{display:flex;align-items:center;gap:12px}
   .el-orb{flex:none;position:relative;width:52px;height:52px;border-radius:50%}
   .el-orb button{position:absolute;inset:0;margin:auto;width:26px;height:26px;border:0;border-radius:50%;background:#fff;color:#111;font-size:10px;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -132,7 +132,7 @@
   .el-tags span{font-size:12px;color:#6b6560;background:#fff;border:1px solid #e7e3df;border-radius:999px;padding:2px 10px}
   .el-ds{margin:0;font-size:13px;line-height:1.5;color:#5b5651}
   .el-use{align-self:flex-start;background:#111;color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;text-decoration:none}
-  .vipp-facts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:-18px 0 30px}
+  .vipp-facts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:26px 0 26px}
   .vipp-facts span{font-size:14px;font-weight:600;color:var(--ink2);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
   .vcard{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px; display:flex; align-items:center; gap:14px; transition:.18s}
   .vcard:hover{border-color:var(--line2); box-shadow:0 12px 30px -22px rgba(0,0,0,.3)}
@@ -198,8 +198,8 @@
 
 <header><div class="wrap">
   <span class="pill"><span class="d"></span><span data-i18n="hero.pill">Dành riêng cho dân làm YouTube 🎬</span></span>
-  <h1 data-i18n="hero.h1">Giọng đọc AI dành riêng cho dân YouTube</h1>
-  <p class="sub" data-i18n="hero.sub">Biến kịch bản thành giọng lồng tiếng studio chỉ trong vài giây — gần 1.500 giọng Vip+ để chọn, giọng Việt cảm xúc như người thật, đọc được 18 ngôn ngữ. Không cần thu âm, không cần MC. Clone giọng, xuất phụ đề, dùng ngay trên trình duyệt.</p>
+  <h1 data-i18n="hero.h1">Giọng đọc AI cho video — mua một lần, dùng mãi</h1>
+  <p class="sub" data-i18n="hero.sub">Gần 1.500 giọng nam nữ, giọng Việt Bắc – Nam tự nhiên, đọc được 18 ngôn ngữ. Dán kịch bản, vài giây có file lồng tiếng kèm phụ đề. Ký tự mua một lần dùng vĩnh viễn — không phí tháng, không lo hết hạn.</p>
   <div class="hero-cta">
     <a href="tai-khoan.html" class="btn btn-dark" data-i18n="hero.cta1">Tạo giọng miễn phí</a>
     <a href="#giongnoi" class="btn btn-out" data-i18n="hero.cta2">Nghe thử giọng</a>
@@ -234,20 +234,13 @@
 
 <section id="giongnoi" style="background:var(--bg2)">
   <div class="wrap">
-    <div class="sec-head reveal"><p class="eyebrow" data-i18n="voices.eyebrow">Thư viện giọng</p><h2 data-i18n="voices.h2">Giọng thật · 16+ ngôn ngữ</h2><p data-i18n="voices.sub">Chọn giọng hợp video của bạn — hoặc clone giọng riêng.</p></div>
+    <div class="sec-head reveal"><p class="eyebrow" data-i18n="voices.eyebrow">Thư viện giọng</p><h2 data-i18n="voices.h2">Gần 1.500 giọng · đọc 18 ngôn ngữ</h2><p data-i18n="voices.sub">Nam, nữ, đủ độ tuổi, đủ chất giọng — từ bản tin dứt khoát tới kể chuyện trầm ấm. Bấm nghe thử ngay tại đây, ưng giọng nào dùng giọng đó.</p></div>
     <div class="lang-pills reveal" id="langPills">
       <span class="lp">🇻🇳 Tiếng Việt</span><span class="lp">🇺🇸 English</span><span class="lp">🇫🇷 Français</span><span class="lp">🇪🇸 Español</span><span class="lp">🇵🇹 Português</span><span class="lp">🇮🇹 Italiano</span><span class="lp">🇮🇳 Hindi</span><span class="lp">🇯🇵 日本語</span><span class="lp hide">🇰🇷 한국어</span><span class="lp hide">🇨🇳 中文</span><span class="lp hide">🇩🇪 Deutsch</span><span class="lp hide">🇷🇺 Русский</span><span class="lp hide">🇸🇦 العربية</span><span class="lp hide">🇵🇱 Polski</span><span class="lp hide">🇹🇷 Türkçe</span><span class="lp hide">🇳🇱 Nederlands</span><button class="lp-more" id="langMore" data-i18n="voices.more">+ Xem thêm 8 ngôn ngữ</button>
     </div>
-    <div class="vgrid" id="vgrid"></div>
-  </div>
-</section>
-
-<section id="vipplus">
-  <div class="wrap">
-    <div class="sec-head reveal"><p class="eyebrow" data-i18n="vipp.eyebrow">Mới · Giọng Vip+</p><h2 data-i18n="vipp.h2">Gần 1.500 giọng Vip+</h2><p data-i18n="vipp.sub">Kho giọng mới của T-GIỌNG ĐỌC: nam, nữ, đủ độ tuổi, đủ chất giọng. Bấm nghe thử, ưng giọng nào dùng ngay giọng đó.</p></div>
     <div class="vipp-facts reveal"><span data-i18n="vipp.f1">🎙️ 1.490 giọng</span><span data-i18n="vipp.f2">🌍 Đọc 18 ngôn ngữ</span><span data-i18n="vipp.f3">🔎 Lọc theo ngôn ngữ · quốc gia · nam nữ · độ tuổi</span><span data-i18n="vipp.f4">❤️ Lưu giọng yêu thích</span></div>
     <div class="elgrid" id="elgrid"></div>
-    <div style="text-align:center;margin-top:30px"><a href="tai-khoan.html" class="btn btn-dark" data-i18n="vipp.cta">Mở kho Giọng Vip+</a></div>
+    <div style="text-align:center;margin-top:30px"><a href="tai-khoan.html" class="btn btn-dark" data-i18n="vipp.cta">Mở cả kho giọng</a></div>
   </div>
 </section>
 
@@ -255,9 +248,9 @@
   <div class="wrap">
     <div class="sec-head reveal"><p class="eyebrow" data-i18n="features.eyebrow">Tính năng</p><h2 data-i18n="features.h2">Đủ đồ nghề làm video</h2></div>
     <div class="fgrid reveal">
-      <div class="feat"><span class="ic">🧬</span><h3 data-i18n="feat.clone.h3">Clone giọng như thật</h3><p data-i18n="feat.clone.p">Bỏ file giọng mẫu vào, AI clone lại <b style="color:var(--ink2)">giống hệt — giọng VIP, cảm xúc như người thật</b>. Chỉ vài giây là có giọng riêng cho kênh.</p></div>
-      <div class="feat"><span class="ic">🌍</span><h3 data-i18n="feat.multi.h3">Đa ngôn ngữ</h3><p data-i18n="feat.multi.p">Việt, Anh, TBN, Pháp, Ý, Bồ, Hindi… <b style="color:var(--ink2)">liên tục thêm tiếng mới</b> — chinh phục khán giả toàn cầu.</p></div>
-      <div class="feat"><span class="ic">📦</span><h3 data-i18n="feat.batch.h3">Tạo hàng loạt</h3><p data-i18n="feat.batch.p">Bỏ nhiều kịch bản, AI đọc lần lượt ra từng file.</p></div>
+      <div class="feat"><span class="ic">🧬</span><h3 data-i18n="feat.clone.h3">Clone giọng như thật</h3><p data-i18n="feat.clone.p">Thu một đoạn mẫu 3–60 giây, AI đọc mọi kịch bản bằng <b style="color:var(--ink2)">chính giọng của bạn</b> — có giọng riêng cho kênh, không ai trùng.</p></div>
+      <div class="feat"><span class="ic">🌍</span><h3 data-i18n="feat.multi.h3">Đa ngôn ngữ</h3><p data-i18n="feat.multi.p">Giọng Vip+ và giọng clone đọc được <b style="color:var(--ink2)">18 ngôn ngữ</b>: Việt, Anh, Trung, Nhật, Hàn, Pháp, Đức, Tây Ban Nha… — làm kênh nước ngoài không cần thuê người đọc.</p></div>
+      <div class="feat"><span class="ic">📦</span><h3 data-i18n="feat.batch.h3">Tạo hàng loạt</h3><p data-i18n="feat.batch.p">Dán kịch bản dài tới 200.000 ký tự mỗi lần, hoặc bỏ nhiều kịch bản — AI đọc lần lượt ra từng file.</p></div>
       <div class="feat"><span class="ic">📝</span><h3 data-i18n="feat.srt.h3">Phụ đề SRT</h3><p data-i18n="feat.srt.p">Có luôn file .SRT — kéo thẳng vào video, khỏi làm tay.</p></div>
       <div class="feat"><span class="ic">⚡</span><h3 data-i18n="feat.fast.h3">Nhanh tức thì</h3><p data-i18n="feat.fast.p">Chạy trên GPU — vài giây có ngay giọng, không chờ.</p></div>
       <div class="feat"><span class="ic">🎬</span><h3 data-i18n="feat.topic.h3">Hợp mọi chủ đề</h3><p data-i18n="feat.topic.p">Tin tức, kinh thánh, kể chuyện, sách nói, thiếu nhi… chỉnh giọng <b style="color:var(--ink2)">vui – buồn – trầm ấm</b> hợp từng video.</p></div>
@@ -267,7 +260,7 @@
 
 <section id="gia" style="background:var(--bg2)">
   <div class="wrap">
-    <div class="sec-head reveal"><p class="eyebrow" data-i18n="pricing.eyebrow">Bảng giá</p><h2 data-i18n="pricing.h2">Mua ký tự — dùng vĩnh viễn</h2><p data-i18n="pricing.sub">Mua 1 lần, ký tự <b>dùng vĩnh viễn — không hết hạn</b>. Giá tốt nhất thị trường — giọng đọc VIP, cảm xúc như người thật.</p></div>
+    <div class="sec-head reveal"><p class="eyebrow" data-i18n="pricing.eyebrow">Bảng giá</p><h2 data-i18n="pricing.h2">Mua ký tự — dùng vĩnh viễn</h2><p data-i18n="pricing.sub">Mua 1 lần, ký tự <b>dùng vĩnh viễn — không hết hạn</b>, không phí tháng. Tháng này bận chưa dùng hết, tháng sau ký tự vẫn còn nguyên.</p></div>
     <div class="pgrid">
       <div class="plan reveal"><span class="nm" data-i18n="plan.free.nm">Miễn phí</span><span class="amt">0<small>đ</small></span>
         <span class="quota" data-i18n="plan.free.quota">2.000 ký tự · dùng thử</span>
@@ -289,7 +282,7 @@
 <section>
   <div class="wrap"><div class="final reveal">
     <h2 data-i18n="final.h2">Sẵn sàng lên sóng chưa?</h2>
-    <p data-i18n="final.p">Đăng ký miễn phí — có ngay giọng lồng tiếng AI đẳng cấp cho kênh YouTube của bạn.</p>
+    <p data-i18n="final.p">Đăng ký miễn phí, nghe thử mọi giọng — ưng rồi mới mua. Ký tự mua một lần, dùng vĩnh viễn.</p>
     <div class="hero-cta" style="margin-top:26px"><a href="tai-khoan.html" class="btn btn-dark" data-i18n="final.btn">Tạo giọng miễn phí</a></div>
   </div></div>
 </section>
@@ -376,7 +369,8 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
     ['🇨🇳','Mei','中文 · Nữ','previews/zh__Mei.wav']
   ];
   function renderVGrid(){
-    document.getElementById('vgrid').innerHTML=VS.map(function(v){ return '<div class="vcard reveal"><span class="pp" style="cursor:pointer" onclick="playCard(\''+v[3]+'\',this)">▶</span>'+
+    var vg=document.getElementById('vgrid'); if(!vg) return;
+    vg.innerHTML=VS.map(function(v){ return '<div class="vcard reveal"><span class="pp" style="cursor:pointer" onclick="playCard(\''+v[3]+'\',this)">▶</span>'+
     '<div><div class="nm">'+v[1]+'</div><div class="tg">'+v[0]+' '+tv(v[2])+'</div></div>'+
     '<span class="mini">'+Array.from({length:16},function(){return '<i style="height:'+(6+(Math.random()*20|0))+'px"></i>';}).join('')+'</span></div>'; }).join('');
   }
@@ -388,8 +382,11 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
     ['Ngọc Linh',['Miền Bắc','Nữ','📖 Kể chuyện'],'Giọng nữ miền Bắc, truyền cảm, cuốn hút. Hợp kể chuyện, podcast, review.','previews/vi__Ng_c_Linh.wav'],
     ['Thái Sơn',['Miền Nam','Nam','📖 Kể chuyện'],'Giọng nam miền Nam, truyền cảm, cuốn hút. Hợp truyện dài, sách nói.','previews/vi__Th_i_S_n.wav'],
     ['Mai Anh',['Miền Bắc','Nữ','📰 Tin tức'],'Giọng nữ miền Bắc, rõ ràng, chuyên nghiệp. Hợp bản tin, video cập nhật.','previews/vi__Mai_Anh.wav'],
-    ['Adam',['🇺🇸 English','Nam','🎧 Tự nhiên'],'Giọng nam Anh–Mỹ, tự nhiên, gần gũi. Hợp vlog, review, hướng dẫn.','previews/en__Adam.wav'],
-    ['Bella',['🇺🇸 English','Nữ','📣 Quảng cáo'],'Giọng nữ Anh–Mỹ, sôi nổi, cuốn hút. Hợp quảng cáo, giới thiệu sản phẩm.','previews/en__Bella.wav']
+    ['Adam',['English','Nam','🎧 Tự nhiên'],'Giọng nam Anh–Mỹ, tự nhiên, gần gũi. Hợp vlog, review, hướng dẫn.','previews/en__Adam.wav'],
+    ['Bella',['English','Nữ','📣 Quảng cáo'],'Giọng nữ Anh–Mỹ, sôi nổi, cuốn hút. Hợp quảng cáo, giới thiệu sản phẩm.','previews/en__Bella.wav'],
+    ['Chloé',['Français','Nữ','🎧 Đa dụng'],'Giọng nữ Pháp, tự nhiên, đa năng. Hợp nhiều loại nội dung.','previews/f__Chlo_.wav'],
+    ['Sofía',['Español','Nữ','🎧 Đa dụng'],'Giọng nữ Tây Ban Nha, tự nhiên, đa năng. Hợp nhiều loại nội dung.','previews/e__Sof_a.wav'],
+    ['Mei',['中文','Nữ','🎧 Đa dụng'],'Giọng nữ Trung, tự nhiên, đa năng. Hợp nhiều loại nội dung.','previews/zh__Mei.wav']
   ];
   function renderElGrid(){
     var g=document.getElementById('elgrid'); if(!g) return;
@@ -428,25 +425,25 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'nav.login':'Đăng nhập',
       'nav.start':'Bắt đầu miễn phí',
       'hero.pill':'Dành riêng cho dân làm YouTube 🎬',
-      'hero.h1':'Giọng đọc AI dành riêng cho dân YouTube',
-      'hero.sub':'Biến kịch bản thành giọng lồng tiếng studio chỉ trong vài giây — gần 1.500 giọng Vip+ để chọn, giọng Việt cảm xúc như người thật, đọc được 18 ngôn ngữ. Không cần thu âm, không cần MC. Clone giọng, xuất phụ đề, dùng ngay trên trình duyệt.',
+      'hero.h1':'Giọng đọc AI cho video — mua một lần, dùng mãi',
+      'hero.sub':'Gần 1.500 giọng nam nữ, giọng Việt Bắc – Nam tự nhiên, đọc được 18 ngôn ngữ. Dán kịch bản, vài giây có file lồng tiếng kèm phụ đề. Ký tự mua một lần dùng vĩnh viễn — không phí tháng, không lo hết hạn.',
       'hero.cta1':'Tạo giọng miễn phí',
       'hero.cta2':'Nghe thử giọng',
       'demo.note1':'⚡ Tạo trong ~1 giây trên GPU',
       'demo.note2':'🎧 Chất lượng 48kHz',
       'logos.for':'Dành cho dân làm nội dung',
       'voices.eyebrow':'Thư viện giọng',
-      'voices.h2':'Giọng thật · 16+ ngôn ngữ',
-      'voices.sub':'Chọn giọng hợp video của bạn — hoặc clone giọng riêng.',
+      'voices.h2':'Gần 1.500 giọng · đọc 18 ngôn ngữ',
+      'voices.sub':'Nam, nữ, đủ độ tuổi, đủ chất giọng — từ bản tin dứt khoát tới kể chuyện trầm ấm. Bấm nghe thử ngay tại đây, ưng giọng nào dùng giọng đó.',
       'voices.more':'+ Xem thêm 8 ngôn ngữ',
       'features.eyebrow':'Tính năng',
       'features.h2':'Đủ đồ nghề làm video',
       'feat.clone.h3':'Clone giọng như thật',
-      'feat.clone.p':'Bỏ file giọng mẫu vào, AI clone lại <b style="color:var(--ink2)">giống hệt — giọng VIP, cảm xúc như người thật</b>. Chỉ vài giây là có giọng riêng cho kênh.',
+      'feat.clone.p':'Thu một đoạn mẫu 3–60 giây, AI đọc mọi kịch bản bằng <b style="color:var(--ink2)">chính giọng của bạn</b> — có giọng riêng cho kênh, không ai trùng.',
       'feat.multi.h3':'Đa ngôn ngữ',
-      'feat.multi.p':'Việt, Anh, TBN, Pháp, Ý, Bồ, Hindi… <b style="color:var(--ink2)">liên tục thêm tiếng mới</b> — chinh phục khán giả toàn cầu.',
+      'feat.multi.p':'Giọng Vip+ và giọng clone đọc được <b style="color:var(--ink2)">18 ngôn ngữ</b>: Việt, Anh, Trung, Nhật, Hàn, Pháp, Đức, Tây Ban Nha… — làm kênh nước ngoài không cần thuê người đọc.',
       'feat.batch.h3':'Tạo hàng loạt',
-      'feat.batch.p':'Bỏ nhiều kịch bản, AI đọc lần lượt ra từng file.',
+      'feat.batch.p':'Dán kịch bản dài tới 200.000 ký tự mỗi lần, hoặc bỏ nhiều kịch bản — AI đọc lần lượt ra từng file.',
       'feat.srt.h3':'Phụ đề SRT',
       'feat.srt.p':'Có luôn file .SRT — kéo thẳng vào video, khỏi làm tay.',
       'feat.fast.h3':'Nhanh tức thì',
@@ -455,7 +452,7 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'feat.topic.p':'Tin tức, kinh thánh, kể chuyện, sách nói, thiếu nhi… chỉnh giọng <b style="color:var(--ink2)">vui – buồn – trầm ấm</b> hợp từng video.',
       'pricing.eyebrow':'Bảng giá',
       'pricing.h2':'Mua ký tự — dùng vĩnh viễn',
-      'pricing.sub':'Mua 1 lần, ký tự <b>dùng vĩnh viễn — không hết hạn</b>. Giá tốt nhất thị trường — giọng đọc VIP, cảm xúc như người thật.',
+      'pricing.sub':'Mua 1 lần, ký tự <b>dùng vĩnh viễn — không hết hạn</b>, không phí tháng. Tháng này bận chưa dùng hết, tháng sau ký tự vẫn còn nguyên.',
       'plan.free.nm':'Miễn phí',
       'plan.basic.nm':'Cơ bản',
       'plan.pro.nm':'Pro',
@@ -481,9 +478,9 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'vipp.h2':'Gần 1.500 giọng Vip+',
       'vipp.sub':'Kho giọng mới của T-GIỌNG ĐỌC: nam, nữ, đủ độ tuổi, đủ chất giọng. Bấm nghe thử, ưng giọng nào dùng ngay giọng đó.',
       'vipp.f1':'🎙️ 1.490 giọng', 'vipp.f2':'🌍 Đọc 18 ngôn ngữ', 'vipp.f3':'🔎 Lọc theo ngôn ngữ · quốc gia · nam nữ · độ tuổi', 'vipp.f4':'❤️ Lưu giọng yêu thích',
-      'vipp.cta':'Mở kho Giọng Vip+',
+      'vipp.cta':'Mở cả kho giọng',
       'final.h2':'Sẵn sàng lên sóng chưa?',
-      'final.p':'Đăng ký miễn phí — có ngay giọng lồng tiếng AI đẳng cấp cho kênh YouTube của bạn.',
+      'final.p':'Đăng ký miễn phí, nghe thử mọi giọng — ưng rồi mới mua. Ký tự mua một lần, dùng vĩnh viễn.',
       'final.btn':'Tạo giọng miễn phí',
       'footer.zalo':'Nhóm Zalo',
       'footer.terms':'Điều khoản',
@@ -507,25 +504,25 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'nav.login':'Log in',
       'nav.start':'Start free',
       'hero.pill':'Built for YouTube creators 🎬',
-      'hero.h1':'AI voiceovers built for YouTube creators',
-      'hero.sub':'Turn your script into studio-quality voiceovers in seconds — nearly 1,500 Vip+ voices to choose from, natural human-like Vietnamese, reading in 18 languages. No recording, no voice actors. Clone voices, export subtitles, all right in your browser.',
+      'hero.h1':'AI voiceovers for video — pay once, keep forever',
+      'hero.sub':'Nearly 1,500 male and female voices, natural Northern and Southern Vietnamese, reading in 18 languages. Paste your script and get a voiceover with subtitles in seconds. Characters are bought once and never expire — no monthly fee.',
       'hero.cta1':'Create voice for free',
       'hero.cta2':'Listen to voices',
       'demo.note1':'⚡ Generated in ~1s on GPU',
       'demo.note2':'🎧 48kHz quality',
       'logos.for':'Made for content creators',
       'voices.eyebrow':'Voice library',
-      'voices.h2':'Real voices · 16+ languages',
-      'voices.sub':'Pick the voice that fits your video — or clone your own.',
+      'voices.h2':'Nearly 1,500 voices · 18 languages',
+      'voices.sub':'Male, female, every age and tone — from crisp news reads to warm storytelling. Preview right here and use the one you like.',
       'voices.more':'+ See 8 more languages',
       'features.eyebrow':'Features',
       'features.h2':'Everything you need to make videos',
       'feat.clone.h3':'Lifelike voice cloning',
-      'feat.clone.p':'Drop in a voice sample and the AI clones it <b style="color:var(--ink2)">perfectly — premium quality, human-like emotion</b>. Your channel gets its own voice in seconds.',
+      'feat.clone.p':'Record a 3–60 second sample and the AI reads any script in <b style="color:var(--ink2)">your own voice</b> — a voice for your channel that nobody else has.',
       'feat.multi.h3':'Multilingual',
-      'feat.multi.p':'Vietnamese, English, Spanish, French, Italian, Portuguese, Hindi… <b style="color:var(--ink2)">with new languages added all the time</b> — win over a global audience.',
+      'feat.multi.p':'Vip+ and cloned voices read <b style="color:var(--ink2)">18 languages</b>: Vietnamese, English, Chinese, Japanese, Korean, French, German, Spanish… — run foreign-language channels without hiring a narrator.',
       'feat.batch.h3':'Batch generation',
-      'feat.batch.p':'Add multiple scripts and the AI voices each one into its own file.',
+      'feat.batch.p':'Paste scripts up to 200,000 characters at a time, or drop in many scripts — the AI reads them one by one into separate files.',
       'feat.srt.h3':'SRT subtitles',
       'feat.srt.p':'Get a ready .SRT file — drag it straight into your video, no manual work.',
       'feat.fast.h3':'Instantly fast',
@@ -534,7 +531,7 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'feat.topic.p':'News, scripture, storytelling, audiobooks, kids content… tune the voice to be <b style="color:var(--ink2)">cheerful, sad, or warm</b> to fit every video.',
       'pricing.eyebrow':'Pricing',
       'pricing.h2':'Buy characters — yours forever',
-      'pricing.sub':'Pay once — characters <b>never expire, yours forever</b>. The best price on the market — premium voices with human-like emotion.',
+      'pricing.sub':'Buy once, characters <b>last forever — they never expire</b>, with no monthly fee. Busy this month? Your characters are still there next month.',
       'plan.free.nm':'Free',
       'plan.basic.nm':'Basic',
       'plan.pro.nm':'Pro',
@@ -560,9 +557,9 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'vipp.h2':'Nearly 1,500 Vip+ voices',
       'vipp.sub':'The new T-GIỌNG ĐỌC voice library: male, female, every age and tone. Tap to preview, then use the one you like right away.',
       'vipp.f1':'🎙️ 1,490 voices', 'vipp.f2':'🌍 Reads 18 languages', 'vipp.f3':'🔎 Filter by language · country · gender · age', 'vipp.f4':'❤️ Save your favourites',
-      'vipp.cta':'Open the Vip+ library',
+      'vipp.cta':'Open the full voice library',
       'final.h2':'Ready to go live?',
-      'final.p':'Sign up free — get world-class AI voiceovers for your YouTube channel right away.',
+      'final.p':'Sign up free and preview every voice — buy only when you like it. Characters are bought once and never expire.',
       'final.btn':'Create voice for free',
       'footer.zalo':'Zalo group',
       'footer.terms':'Terms',
@@ -586,16 +583,16 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'nav.login':'लॉग इन',
       'nav.start':'मुफ़्त शुरू करें',
       'hero.pill':'यूट्यूब क्रिएटर्स के लिए ख़ास 🎬',
-      'hero.h1':'यूट्यूब क्रिएटर्स के लिए बनी AI आवाज़',
-      'hero.sub':'अपनी स्क्रिप्ट को सेकंडों में स्टूडियो-क्वालिटी वॉइसओवर में बदलें — लगभग 1,500 Vip+ आवाज़ें, असली इंसान जैसी वियतनामी आवाज़, 18 भाषाओं में पढ़ें। न रिकॉर्डिंग, न कोई एंकर। आवाज़ क्लोन करें, सबटाइटल एक्सपोर्ट करें, सब कुछ सीधे ब्राउज़र में।',
+      'hero.h1':'वीडियो के लिए AI आवाज़ — एक बार खरीदें, हमेशा इस्तेमाल करें',
+      'hero.sub':'लगभग 1,500 पुरुष और महिला आवाज़ें, स्वाभाविक वियतनामी, 18 भाषाओं में पढ़ें। स्क्रिप्ट चिपकाएँ, कुछ ही सेकंड में सबटाइटल के साथ वॉइसओवर पाएँ। कैरेक्टर एक बार खरीदें, कभी एक्सपायर नहीं — कोई मासिक शुल्क नहीं।',
       'hero.cta1':'मुफ़्त में आवाज़ बनाएं',
       'hero.cta2':'आवाज़ें सुनें',
       'demo.note1':'⚡ GPU पर ~1 सेकंड में तैयार',
       'demo.note2':'🎧 48kHz क्वालिटी',
       'logos.for':'कंटेंट क्रिएटर्स के लिए',
       'voices.eyebrow':'आवाज़ लाइब्रेरी',
-      'voices.h2':'असली आवाज़ें · 16+ भाषाएं',
-      'voices.sub':'अपने वीडियो के लिए सही आवाज़ चुनें — या अपनी आवाज़ क्लोन करें।',
+      'voices.h2':'लगभग 1,500 आवाज़ें · 18 भाषाएं',
+      'voices.sub':'पुरुष, महिला, हर उम्र और हर अंदाज़ — यहीं सुनकर देखें, जो पसंद आए वही इस्तेमाल करें।',
       'voices.more':'+ 8 और भाषाएं देखें',
       'features.eyebrow':'फ़ीचर्स',
       'features.h2':'वीडियो बनाने के लिए हर ज़रूरी टूल',
@@ -613,7 +610,7 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'feat.topic.p':'न्यूज़, धर्मग्रंथ, कहानियां, ऑडियोबुक, बच्चों का कंटेंट… हर वीडियो के लिए आवाज़ को <b style="color:var(--ink2)">खुशनुमा, उदास या गर्मजोश</b> बनाएं।',
       'pricing.eyebrow':'मूल्य',
       'pricing.h2':'कैरेक्टर खरीदें — हमेशा के लिए आपके',
-      'pricing.sub':'एक बार भुगतान करें — कैरेक्टर <b>कभी एक्सपायर नहीं, हमेशा आपके</b>। बाज़ार में सबसे अच्छी कीमत — इंसान जैसी भावनाओं वाली प्रीमियम आवाज़ें।',
+      'pricing.sub':'एक बार खरीदें, कैरेक्टर <b>हमेशा के लिए — कभी एक्सपायर नहीं</b>, कोई मासिक शुल्क नहीं।',
       'plan.free.nm':'मुफ़्त',
       'plan.basic.nm':'बेसिक',
       'plan.pro.nm':'प्रो',
@@ -639,7 +636,7 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'vipp.h2':'लगभग 1,500 Vip+ आवाज़ें',
       'vipp.sub':'T-GIỌNG ĐỌC की नई आवाज़ लाइब्रेरी: पुरुष, महिला, हर उम्र और हर अंदाज़। सुनकर देखें, जो पसंद आए तुरंत इस्तेमाल करें।',
       'vipp.f1':'🎙️ 1,490 आवाज़ें', 'vipp.f2':'🌍 18 भाषाओं में पढ़ें', 'vipp.f3':'🔎 भाषा · देश · लिंग · उम्र से छाँटें', 'vipp.f4':'❤️ पसंदीदा आवाज़ें सहेजें',
-      'vipp.cta':'Vip+ लाइब्रेरी खोलें',
+      'vipp.cta':'पूरी आवाज़ लाइब्रेरी खोलें',
       'final.h2':'लाइव जाने के लिए तैयार?',
       'final.p':'मुफ़्त साइन अप करें — अपने यूट्यूब चैनल के लिए तुरंत बेहतरीन AI वॉइसओवर पाएं।',
       'final.btn':'मुफ़्त में आवाज़ बनाएं',
@@ -665,16 +662,16 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'nav.login':'로그인',
       'nav.start':'무료로 시작',
       'hero.pill':'유튜브 크리에이터 전용 🎬',
-      'hero.h1':'유튜브 크리에이터를 위한 AI 보이스',
-      'hero.sub':'대본을 몇 초 만에 스튜디오급 더빙으로 — 약 1,500개의 Vip+ 음성, 사람처럼 자연스러운 베트남어, 18개 언어 낭독. 녹음도, 성우도 필요 없습니다. 음성 복제와 자막 내보내기까지 브라우저에서 바로.',
+      'hero.h1':'영상용 AI 음성 — 한 번 구매로 평생 사용',
+      'hero.sub':'약 1,500개의 남녀 음성, 자연스러운 베트남어, 18개 언어 낭독. 대본을 붙여 넣으면 몇 초 만에 자막과 함께 더빙이 완성됩니다. 글자 수는 한 번 구매하면 만료되지 않습니다 — 월 구독료 없음.',
       'hero.cta1':'무료로 음성 만들기',
       'hero.cta2':'음성 미리 듣기',
       'demo.note1':'⚡ GPU에서 약 1초 만에 생성',
       'demo.note2':'🎧 48kHz 고음질',
       'logos.for':'콘텐츠 크리에이터를 위해',
       'voices.eyebrow':'음성 라이브러리',
-      'voices.h2':'리얼 보이스 · 16개 이상 언어',
-      'voices.sub':'영상에 어울리는 음성을 고르거나, 나만의 음성을 복제하세요.',
+      'voices.h2':'약 1,500개 음성 · 18개 언어',
+      'voices.sub':'남성, 여성, 다양한 연령과 톤 — 여기서 바로 미리 듣고 마음에 드는 음성을 사용하세요.',
       'voices.more':'+ 8개 언어 더 보기',
       'features.eyebrow':'기능',
       'features.h2':'영상 제작에 필요한 모든 것',
@@ -692,7 +689,7 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'feat.topic.p':'뉴스, 성경, 스토리텔링, 오디오북, 어린이 콘텐츠… 영상에 맞게 목소리를 <b style="color:var(--ink2)">밝게, 슬프게, 따뜻하게</b> 조절하세요.',
       'pricing.eyebrow':'요금제',
       'pricing.h2':'글자 수 구매 — 평생 소장',
-      'pricing.sub':'한 번만 결제하면 글자 수가 <b>만료 없이 평생</b> 유지됩니다. 시장 최고의 가격 — 사람 같은 감정의 프리미엄 음성.',
+      'pricing.sub':'한 번 구매하면 글자 수는 <b>영구 사용 — 만료 없음</b>, 월 구독료도 없습니다.',
       'plan.free.nm':'무료',
       'plan.basic.nm':'베이직',
       'plan.pro.nm':'프로',
@@ -718,7 +715,7 @@ function tv(s){ if(TS_LANG==="vi") return s; var d=TSV_TR[TS_LANG]; return (d&&d
       'vipp.h2':'약 1,500개의 Vip+ 음성',
       'vipp.sub':'T-GIỌNG ĐỌC의 새로운 음성 라이브러리: 남성, 여성, 다양한 연령과 톤. 미리 듣고 마음에 드는 음성을 바로 사용하세요.',
       'vipp.f1':'🎙️ 1,490개 음성', 'vipp.f2':'🌍 18개 언어 낭독', 'vipp.f3':'🔎 언어 · 국가 · 성별 · 연령 필터', 'vipp.f4':'❤️ 즐겨찾는 음성 저장',
-      'vipp.cta':'Vip+ 라이브러리 열기',
+      'vipp.cta':'전체 음성 라이브러리 열기',
       'final.h2':'이제 방송할 준비 되셨나요?',
       'final.p':'무료로 가입하고, 유튜브 채널을 위한 최고급 AI 더빙을 바로 만나보세요.',
       'final.btn':'무료로 음성 만들기',
