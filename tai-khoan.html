@@ -655,7 +655,7 @@
   <div class="voice-modal">
     <button class="nap-x" onclick="closeVoiceModal()">✕</button>
     <h2 class="nap-h" data-i18n="vm.h">🎙️ Chọn giọng nói</h2>
-    <input id="voiceSearch" placeholder=t("🔍 Tìm giọng theo tên hoặc ID...") oninput="renderVoiceModal()" style="margin-bottom:12px" data-i18n-ph="ph.voiceSearch">
+    <input id="voiceSearch" placeholder="🔍 Tìm giọng theo tên hoặc ID..." oninput="renderVoiceModal()" style="margin-bottom:12px" data-i18n-ph="ph.voiceSearch">
     <div class="voice-filter-row">
       <select id="voiceLang" onchange="renderVoiceModal()"></select>
       <button type="button" id="favToggle" class="vp-chip" onclick="toggleFavFilter()" data-i18n="vm.fav">❤️ Yêu thích</button>
@@ -1105,15 +1105,22 @@ function t(s){ if(TS_LANG==='vi') return s; var d=TS_TR[TS_LANG]; return (d && d
         '<button type="button" class="vb-play" title="Nghe thử" onclick="playPreview(this,\''+v.lang+'\',\''+jsq(v.name)+'\',\''+pw+'\')">▶</button>'+
         '<button type="button" class="vb-use" onclick="chooseVoice(\'vipclone\',\''+v.id+'\',\''+v.lang+'\')">'+(on?'✓':t('Dùng'))+'</button></div>';
     }
-    if(v.type==='vipclone' && v.vip && (v.prov==='elevenlabs'||v.prov==='vbee')){
+    var elProv=(v.type==='vipclone' && v.vip && (v.prov==='elevenlabs'||v.prov==='vbee'));
+    var tsEl=!!vmVip && !elProv && (v.type==='vip'||v.type==='vipclone');   // giọng Tân Seven trong bảng Vip+ → thẻ cùng kiểu ElevenLabs
+    if(elProv || tsEl){
       var h=0; for(var i=0;i<v.name.length;i++) h=(h*31+v.name.charCodeAt(i))%360;
       var orb='background:radial-gradient(circle at 28% 28%,hsl('+h+',90%,78%),transparent 58%),radial-gradient(circle at 72% 70%,hsl('+((h+70)%360)+',85%,60%),transparent 62%),hsl('+((h+150)%360)+',65%,58%)';
-      var isEl=v.prov==='elevenlabs', nm=isEl?v.name.split(' - '):[v.name], tg=isEl?(nm[1]||'').split(',').slice(0,2):[], pw2=jsq(v.preview||'');
+      var isEl=elProv&&v.prov==='elevenlabs', nm=isEl?v.name.split(' - '):[v.name], tg=isEl?(nm[1]||'').split(',').slice(0,2):[], pw2=(v.type==='vip')?'':jsq(v.preview||'');
+      var tags, ds=v.desc||'', pick;
+      if(v.type==='vip'){ tags=[pillInfo(v).label,t(v.info.indexOf('Nữ')>-1?'Nữ':'Nam'),t(v.genre)]; ds=descOf(v); pick='chooseVoice(\'vip\',\''+jsq(v.name)+'\',\''+v.lang+'\')'; }
+      else { tags=tsEl?[t(v.info),t(v.genre)]:[v.lang.toUpperCase(),v.info,AGE_VN[ageGrp(v.age)]].concat(tg.map(function(x){return x.trim();}));
+        if(tsEl&&!ds) ds=t('Giọng độc quyền của Tân Seven — chọn được cảm xúc và ngôn ngữ khi đọc.');
+        pick='chooseVoice(\'vipclone\',\''+v.id+'\',\''+v.lang+'\')'; }
       return '<div class="el-card'+(on?' on':'')+'"><div class="el-top"><span class="el-orb" style="'+orb+'"><button type="button" title="Nghe thử" onclick="playPreview(this,\''+v.lang+'\',\''+jsq(v.name)+'\',\''+pw2+'\')">▶</button></span>'+
         '<div class="el-nm">'+esc(nm[0])+'</div>'+heart.replace('🤍','♡')+'</div>'+
-        '<div class="el-tags">'+[v.lang.toUpperCase(),v.info,AGE_VN[ageGrp(v.age)]].concat(tg.map(function(x){return x.trim();})).filter(Boolean).map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div>'+
-        (v.desc?'<p class="el-ds">'+esc(v.desc)+'</p>':'')+(isEl?'<div class="el-id" title="Bấm để chép ID" onclick="try{navigator.clipboard.writeText(\''+jsq(v.srcid.replace(/^elevenlabs_/,''))+'\')}catch(e){}">ID: '+esc((v.srcid||'').replace(/^elevenlabs_/,''))+'</div>':'')+
-        '<button type="button" class="el-use" onclick="chooseVoice(\'vipclone\',\''+v.id+'\',\''+v.lang+'\')">'+(on?'Đang chọn ✓':t('Dùng'))+'</button></div>';
+        '<div class="el-tags">'+tags.filter(Boolean).map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div>'+
+        (ds?'<p class="el-ds">'+esc(ds)+'</p>':'')+(isEl?'<div class="el-id" title="Bấm để chép ID" onclick="try{navigator.clipboard.writeText(\''+jsq(v.srcid.replace(/^elevenlabs_/,''))+'\')}catch(e){}">ID: '+esc((v.srcid||'').replace(/^elevenlabs_/,''))+'</div>':'')+
+        '<button type="button" class="el-use" onclick="'+pick+'">'+(on?t('Đang chọn ✓'):t('Dùng'))+'</button></div>';
     }
     if(v.type==='vipclone'){
       var gnd=(v.info||'').indexOf('Nữ')>-1?'Nữ':'Nam';
